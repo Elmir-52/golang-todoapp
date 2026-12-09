@@ -22,8 +22,8 @@ env-cleanup:
 		echo "Очистка окружения отменена"; \
 	fi
 
-.PHONY: env-port-forwarder
-env-port-forwarder:
+.PHONY: env-port-forward
+env-port-forward:
 	@docker compose up -d port-forwarder
 
 .PHONY: env-port-close
