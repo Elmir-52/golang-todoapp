@@ -9,11 +9,11 @@ env-up:
 
 .PHONY: env-down
 env-down:
-	@docker compose down todoapp-postgres
+	@docker compose down todoapp-postgres port-forwarder
 
 .PHONY: env-cleanup
 env-cleanup:
-	@read -p "Очитстить все olume файлы окружения? Опасность утери данных. [Y/n]: " ans; \
+	@read -p "Очитстить все volume файлы окружения? Опасность утери данных. [Y/n]: " ans; \
 	if [ "$$ans" = "Y" ]; then \
 		docker compose down todoapp-postgres && \
 		rm -rf out/pgdata && \
@@ -53,7 +53,7 @@ migrate-down:
 .PHONY: migrate-action
 migrate-action:
 	@if [ -z "$(action)" ]; then \
-		echo "Отсутствует необходимый параметр seq. Пример make migrate-action action=up"; \
+		echo "Отсутствует необходимый параметр action. Пример make migrate-action action=up"; \
 		exit 1; \
 	fi; \
 	docker compose run --rm todoapp-postgres-migrate \
